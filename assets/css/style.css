@@ -1,0 +1,908 @@
+/* ==========================================================================
+   1. RESET & FONT DASAR
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* ==========================================================================
+   2. FLOATING NAVBAR
+   ========================================================================== */
+body{
+    padding-top: 110px;
+}
+
+   header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 30px;
+
+    background-color: #ffffff;
+
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    width: 86%;
+
+    border-radius: 40px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: #000000;
+}
+
+.logo img {
+    width: 200px !important;
+    height: 40px !important;
+    object-fit: contain;
+    display: block;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+nav ul li a.active {
+    background-color: #c2d5c4;
+    padding: 6px 15px;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero {
+    position: relative;
+    margin: 20px 7%;
+    height: 80vh;
+    min-height: 400px;
+    max-height: 500px;
+    border-radius: 25px;
+    background-image: url('../image/hero.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 40px 60px;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 550px;
+    color: #000;
+}
+
+.hero-text h1 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.hero-text p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111111;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Hero provinsi/konten: rasio 16:9 agar foto tidak ter-zoom berlebihan */
+.hero.hero-provinsi,
+.hero.hero-konten {
+    padding: 0;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero.hero-provinsi::after,
+.hero.hero-konten::after {
+    display: none;
+}
+
+.hero.hero-konten {
+    border-radius: 12px;
+}
+
+/* Blok info provinsi di bawah hero */
+.provinsi-info-block {
+    text-align: center;
+    padding: 30px 7% 10px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.provinsi-info-pulau {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.provinsi-info-nama {
+    font-size: clamp(1rem, 2vw, 1.3rem); /* diperkecil dari clamp(1.4rem, 3vw, 2rem) */
+    font-weight: 900;
+    color: #1a1a1a;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.provinsi-info-divider {
+    width: 60px;
+    height: 2px;
+    background-color: #1a1a1a;
+    margin: 0 auto 18px;
+}
+
+.provinsi-info-divider.provinsi-info-divider--wide {
+    width: 110px;
+}
+
+.provinsi-info-divider.provinsi-info-divider--hero-wide {
+    width: 200px;
+}
+
+.provinsi-info-deskripsi {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.8;
+    font-weight: 400;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Deskripsi lebar sejajar hero (khusus pilih_provinsi) */
+.provinsi-info-block.provinsi-info-block--hero-wide {
+    max-width: none;
+}
+
+.provinsi-info-block.provinsi-info-block--hero-wide .provinsi-info-deskripsi {
+    max-width: none;
+}
+
+/* Wrapper hero + info (pilih_provinsi) */
+.hero-info-wrapper {
+    margin: 20px 7%;
+    border: 1px solid #d0d0d0;
+    border-radius: 12px; /* kurangi dari 25px, sesuaikan selera */
+    overflow: hidden;
+    background: #fff;
+    padding: 12px; /* ini yang memberi jarak foto dengan outline */
+}
+
+.hero-info-wrapper .hero.hero-provinsi {
+    margin: 0;
+    border-radius: 8px; /* harus lebih kecil dari wrapper agar pas */
+}
+
+.hero-info-wrapper .provinsi-info-block {
+    padding: 24px 7% 28px;
+}
+
+/* ==========================================================================
+   4. SEARCH BAR
+   ========================================================================== */
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.search-box {
+    position: relative;
+    width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.filter-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   5. JUDUL SECTION & NAVIGASI PROVINSI
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    margin: 40px 0;
+    padding: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #000;
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+
+.section-title p {
+    font-size: 1rem;
+    color: #444;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.provinsi-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 10px auto;
+    width: 86%;
+    border-top: 1px solid #000;
+    padding-top: 20px;
+    z-index: 2;
+}
+
+.provinsi-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: #000;
+}
+
+.nav-buttons-right {
+    position: absolute;
+    right: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: #fff;
+    border: 1px solid #000;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.nav-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* ==========================================================================
+   6. KERAGAMAN BUDAYA SECTION
+   ========================================================================== */
+.keragaman-section {
+    position: relative;
+    padding-bottom: 40px;
+    overflow: visible;
+    margin-bottom: 60px;    /* tambahkan ini untuk jarak ke footer */
+}
+
+.keragaman-section::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background-color: #eef4f0;
+    z-index: 1;
+}
+
+.keragaman-section .section-title {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 45px;
+}
+
+.grid-container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    justify-content: center;
+    gap: 20px;
+    padding: 0 7%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 250px;
+    transition: transform 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.2px;
+    color: #1a1a1a;
+    line-height: 1.2;
+}
+
+.card p {
+    font-size: 0.75rem;
+    color: #555555;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.4;
+    padding: 0 10px 10px 10px;
+    margin: 0;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   7. CARD DAERAH PROVINSI
+   ========================================================================== */
+.grid-provinsi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 7%;
+    margin-bottom: 60px;
+    min-height: 200px;
+}
+
+.card-provinsi {
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 14px;
+    padding: 8px;
+    text-align: center;
+    width: 130px;
+    flex: 0 0 130px;
+    transition: all 0.3s ease;
+}
+
+.card-link:hover .card-provinsi {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-provinsi img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.card-provinsi h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    line-height: 1.3;
+    margin: 0;
+    padding: 6px 2px 2px 2px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    min-height: 34px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border-radius: 12px;
+}
+
+.grid-provinsi .card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    width: 130px;
+    flex: 0 0 130px;
+}
+
+.grid-provinsi .card-link .card-provinsi {
+    width: 100%;
+    flex: 1;
+}
+
+.card-link:hover .card {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   8. HALAMAN FAVORIT
+   ========================================================================== */
+.favorit-title {
+    padding: 20px 7%;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.empty-favorit-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 80px auto;
+    max-width: 700px;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.empty-favorit-box h3 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.btn-green {
+    background-color: #c2d5c4;
+    color: #000;
+    border: none;
+    padding: 10px 60px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+footer {
+    background-color: #eef4f0;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    border-top: 1px solid #dee5e0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 40%;
+}
+
+.info-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.info-item i {
+    font-size: 1.3rem;
+    margin-top: 3px;
+    color: #000000;
+}
+
+.info-item strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    letter-spacing: 0.3px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.info-item div {
+    color: #333333;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.footer-right {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-left: 5%;
+    border-left: 1px solid #cccccc;
+}
+
+.footer-right > strong,
+.rating-section span {
+    font-size: 0.98rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    letter-spacing: 0.3px;
+    text-align: center;
+}
+
+.footer-right > strong {
+    margin-bottom: 5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    max-width: 240px;
+    align-self: center;
+}
+
+/* Rapikan form saran di footer */
+.footer-right form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
+}
+
+.footer-right .form-group {
+    max-width: 260px;
+}
+
+.footer-right .form-group input {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.footer-right .btn-submit {
+    margin-top: 2px;
+    align-self: center;
+    width: 140px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 7px 18px;
+    border: 1px solid #bbb;
+    border-radius: 25px;
+    outline: none;
+    text-align: center;
+    font-size: 0.8rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    background-color: #ffffff;
+    color: #555;
+}
+
+.form-group input::placeholder {
+    color: #aaaaaa;
+    font-weight: 400;
+}
+
+.btn-submit {
+    background-color: #e3ebe5;
+    border: 1px solid #999;
+    height: 34px;
+    padding: 0 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #000000;
+    margin-top: 5px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #c2d5c4;
+}
+
+.rating-section {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.rating-section span {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.stars {
+    color: #666666;
+    font-size: 1.4rem;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.stars i {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.stars i.active {
+    color: #FFD700;
+}
+
+.footer-perlu-login input,
+.footer-perlu-login .btn-submit,
+.footer-perlu-login .stars i {
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   10. TENTANG KAMI
+   ========================================================================== */
+.about-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 7%;
+    gap: 40px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-logo {
+    flex: 0 0 350px;
+    text-align: center;
+}
+
+.about-logo img {
+    width: 100%;
+    max-width: 300px;
+}
+
+.card-box {
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    background: #fff;
+}
+
+.card-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* ==========================================================================
+   11. MASUK / DAFTAR
+   ========================================================================== */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 7%;
+    gap: 80px;
+    min-height: 80vh;
+}
+
+.login-art {
+    flex: 1;
+    max-width: 500px;
+}
+
+.login-art img {
+    width: 100%;
+}
+
+.login-wrapper {
+    flex: 1;
+    max-width: 450px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.login-header p {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #5d7a5d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-form-box {
+    border: 2px solid #333;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    box-sizing: border-box;
+}
+
+/* Toggle show/hide password */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 44px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #666;
+    font-size: 1rem;
+    padding: 0;
+    line-height: 1;
+}
+
+.toggle-password:hover {
+    color: #2f5233;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #c5d6c5;
+    border: 2px solid #333;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #a8c0a8;
+}
+
+/* ==========================================================================
+   12. TARIAN DAERAH
+   ========================================================================== */
+.tarian-detail {
+    padding: 40px 7%;
+}
+
+.main-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.content-text {
+    text-align: center;
+    max-width: 900px;
+    margin: 40px auto;
+}
